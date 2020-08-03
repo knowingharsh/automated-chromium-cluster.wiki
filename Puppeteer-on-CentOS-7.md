@@ -46,15 +46,12 @@ Done
 ```
 > The browser cannot be launched without `--no-sandbox`
 
-## Explanation
-Install "standard" Chromium on same linux box and see that Chromium can be successfully launched.
-Navigate to about:sandbox in "standard" Chromium and see that SUID sandboxing is used (because user namespace sandboxing is not available).
 
+## Special Instructions
 For SUID sandboxing to work, "standard" chromium uses a process called "chrome-sandbox".
 
 If you navigate to `node_modules/puppeteer/.local-chromium/linux-549031`, (549031 can be anything) go inside, follow your intuitions you notice that for puppeteer there is a file named chrome_sandbox (with an underscore).
 
-## Special Instructions
 Renaming this file to chrome-sandbox, making it owned by root and with attributes 4755 does the trick.
 
 ```
@@ -72,5 +69,6 @@ Browser successfully started
 Closing browser
 Done
 ```
+
 
 Happy Automations!!!
